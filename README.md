@@ -6,7 +6,7 @@
 
 使用 iPhone 自带的 Safari 打开：
 
-https://chilewen.github.io/flutter_qiezi_dist/install-6.0.4-2026112701/
+https://chilewen.github.io/flutter_qiezi_dist/install.html
 
 如果 GitHub Pages 域名在当前网络不可达，使用 Cloudflare CDN 备用地址：
 
@@ -33,7 +33,8 @@ https://rawcdn.githack.com/chilewen/flutter_qiezi_dist/01ae33f/install-6.0.4-202
 
 4. 将 IPA 放到仓库根目录，并更新版本化目录中的 `manifest.xml`：
    - `bundle-identifier` 保持为 `com.tcgroup.eetop`；
-   - `bundle-version` 必须填写 IPA 的 `CFBundleVersion`（当前为 `2026112701`，不是 `6.0.4`）；
+   - `bundle-version` 使用 `CFBundleShortVersionString.CFBundleVersion`（当前为 `6.0.4.2026112701`）；
+   - 资源类型必须是 `software-package`；
    - `url` 指向可匿名访问的 HTTPS IPA 地址。
 5. 提交并推送到 `main` 分支。
 
