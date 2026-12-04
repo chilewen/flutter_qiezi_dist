@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6c4df6">
+  <title>茄子生活 iOS 内测安装</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --primary: #6c4df6;
+      --primary-dark: #5438d8;
+      --ink: #1e1b2e;
+      --muted: #6f6b7d;
+      --line: #ebe8f5;
+      --bg: #f7f5ff;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100vh;
+      padding: max(28px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 15% 5%, rgba(139, 116, 255, .24), transparent 34%),
+        radial-gradient(circle at 90% 85%, rgba(108, 77, 246, .14), transparent 32%),
+        var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    }
+    .shell { width: min(100%, 520px); }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 22px 4px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: #fff;
+      background: linear-gradient(145deg, #8b74ff, var(--primary));
+      box-shadow: 0 8px 20px rgba(108, 77, 246, .28);
+      font-size: 18px;
+    }
+    .card {
+      padding: 30px 24px 24px;
+      border: 1px solid rgba(255, 255, 255, .86);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, .92);
+      box-shadow: 0 24px 70px rgba(65, 46, 145, .13);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      color: var(--primary-dark);
+      background: #f0edff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #36c98f;
+      box-shadow: 0 0 0 4px rgba(54, 201, 143, .12);
+    }
+    h1 {
+      margin: 18px 0 10px;
+      font-size: clamp(30px, 8vw, 42px);
+      line-height: 1.08;
+      letter-spacing: -.04em;
+    }
+    .intro {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .version {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 24px 0 18px;
+      padding: 15px 16px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: #fbfaff;
+    }
+    .version-label { color: var(--muted); font-size: 13px; }
+    .version-value { font-size: 14px; font-weight: 700; }
+    .install {
+      display: flex;
+      width: 100%;
+      min-height: 56px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 0;
+      border-radius: 17px;
+      color: #fff;
+      background: linear-gradient(135deg, #8066ff, var(--primary));
+      box-shadow: 0 12px 26px rgba(108, 77, 246, .28);
+      font: inherit;
+      font-size: 17px;
+      font-weight: 700;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .install:active { transform: translateY(1px); box-shadow: 0 8px 18px rgba(108, 77, 246, .24); }
+    .install svg { width: 21px; height: 21px; }
+    .hint {
+      margin: 14px 2px 0;
+      color: #898596;
+      font-size: 12px;
+      line-height: 1.6;
+      text-align: center;
+    }
+    .hint a { color: var(--primary-dark); font-weight: 700; text-decoration: none; }
+    .hint a:active { text-decoration: underline; }
+    .steps {
+      margin-top: 24px;
+      padding-top: 21px;
+      border-top: 1px solid var(--line);
+    }
+    .steps h2 { margin: 0 0 14px; font-size: 15px; }
+    .step {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 10px;
+      margin: 11px 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .step b {
+      width: 23px;
+      height: 23px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: var(--primary-dark);
+      background: #f0edff;
+      font-size: 12px;
+    }
+    .warning {
+      margin-top: 18px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      color: #765c1c;
+      background: #fff9e8;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .footer {
+      margin-top: 18px;
+      color: #9995a6;
+      font-size: 11px;
+      line-height: 1.6;
+      text-align: center;
+    }
+    .install-status {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 14px 2px 0;
+      padding: 11px 13px;
+      border: 1px solid #ece9f7;
+      border-radius: 13px;
+      color: #6f6b7d;
+      background: #fbfaff;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .status-dot {
+      flex: 0 0 auto;
+      width: 8px;
+      height: 8px;
+      margin-top: 5px;
+      border-radius: 50%;
+      background: #b7b1c9;
+    }
+    .install-status[data-state="active"] .status-dot {
+      background: var(--primary);
+      box-shadow: 0 0 0 4px rgba(108, 77, 246, .12);
+      animation: status-pulse 1.1s ease-in-out infinite;
+    }
+    .install-status[data-state="waiting"] .status-dot { background: #e2a11b; }
+    @keyframes status-pulse {
+      0%, 100% { opacity: .45; transform: scale(.86); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+    @media (max-width: 380px) {
+      body { padding-left: 14px; padding-right: 14px; }
+      .card { padding: 25px 18px 20px; border-radius: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="brand">
+      <span class="brand-mark">茄</span>
+      <span>茄子生活 · iOS 内测</span>
+    </div>
+
+    <section class="card">
+      <span class="eyebrow">Ad Hoc 安装包</span>
+      <h1>安装最新版<br>茄子生活</h1>
+      <p class="intro">此安装包仅适用于已加入 Apple Developer 描述文件的设备。请使用 iPhone 自带的 Safari 打开本页。</p>
+
+      <div class="version">
+        <span class="version-label">当前版本</span>
+        <span class="version-value">6.0.4 · 2026112701</span>
+      </div>
+
+      <a class="install" href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fcdn.statically.io%2Fgh%2Fchilewen%2Fflutter_qiezi_dist%40main%2Finstall-6.0.4-2026112701%2Fmanifest-cdn.xml">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        立即安装
+      </a>
+      <p class="hint">点击后如出现“在‘茄子生活’中打开”，请选择“打开”。</p>
+      <div class="install-status" id="install-status" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-text">点击“立即安装”后，系统会开始下载并安装。</span>
+      </div>
+      <script>
+        const installLink = document.querySelector('.install');
+        const installStatus = document.getElementById('install-status');
+        const statusText = installStatus.querySelector('.status-text');
+        let statusTimer;
+
+        function setStatus(message, state = 'pending') {
+          statusText.textContent = message;
+          installStatus.dataset.state = state;
+        }
+
+        installLink.addEventListener('click', () => {
+          window.clearTimeout(statusTimer);
+          installStatus.dataset.state = 'active';
+          setStatus('正在请求系统安装服务，请稍候…', 'active');
+
+          statusTimer = window.setTimeout(() => {
+            if (document.visibilityState === 'visible') {
+              setStatus('安装请求已发出。若页面没有变化，请回到桌面查看“茄子生活”图标，或重新点击。', 'waiting');
+            }
+          }, 4000);
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden') {
+            window.clearTimeout(statusTimer);
+            setStatus('系统安装服务已打开，请按系统提示操作。', 'active');
+          }
+        });
+      </script>
+
+      <p class="hint">如果 Cloudflare 线路仍无反应，可尝试<a href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fchilewen%2Fflutter_qiezi_dist%40main%2Finstall-6.0.4-2026112701%2Fmanifest-cdn-jsdelivr.xml">备用安装线路</a>。</p>
+      <div class="steps">
+        <h2>安装说明</h2>
+        <div class="step"><b>1</b><span>确认当前设备 UDID 已加入 Ad Hoc 描述文件。</span></div>
+        <div class="step"><b>2</b><span>使用 Safari 打开本页，点击“立即安装”。</span></div>
+        <div class="step"><b>3</b><span>回到桌面等待安装完成；首次打开如被拦截，请在“设置”中信任开发者。</span></div>
+      </div>
+
+      <div class="warning">如果提示“无法安装”，通常表示设备 UDID 尚未加入描述文件，或安装包已过期。请重新生成 Ad Hoc 描述文件并安装最新包。</div>
+    </section>
+
+    <div class="footer">仅限内部测试使用 · 请勿公开传播安装包</div>
+  </main>
+</body>
+</html>

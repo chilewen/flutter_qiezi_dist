@@ -8,6 +8,10 @@
 
 https://chilewen.github.io/flutter_qiezi_dist/install-6.0.4-2026112701/
 
+如果 GitHub Pages 域名在当前网络不可达，使用 Cloudflare CDN 备用地址：
+
+https://cdn.statically.io/gh/chilewen/flutter_qiezi_dist@main/install-6.0.4-2026112701/index-cdn.html
+
 ## 发布新版本
 
 1. 在 Flutter 工程中更新 `pubspec.yaml` 的版本号。
