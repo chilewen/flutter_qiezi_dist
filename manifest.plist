@@ -11,7 +11,7 @@
 					<key>kind</key>
 					<string>software</string>
 					<key>url</key>
-					<string>https://github.com/chilewen/flutter_qiezi_dist/releases/download/ios-6.0.4-2026112701/qiezi-6.0.4-2026112701.ipa</string>
+					<string>https://chilewen.github.io/flutter_qiezi_dist/qiezi-6.0.4-2026112701.ipa</string>
 				</dict>
 			</array>
 			<key>metadata</key>

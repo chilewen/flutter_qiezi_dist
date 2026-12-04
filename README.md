@@ -23,7 +23,7 @@ https://chilewen.github.io/flutter_qiezi_dist/
    ios-6.0.4-2026112701/qiezi-6.0.4-2026112701.ipa
    ```
 
-4. 更新 `manifest.xml` 中的 IPA 地址、`bundle-version` 和 `index.html` 中的版本号。
+4. 将 IPA 放到仓库根目录，并更新 `manifest.xml` 中的 IPA 地址、`bundle-version` 和 `index.html` 中的版本号。
 5. 提交并推送到 `main` 分支。
 
 ## 注意事项
