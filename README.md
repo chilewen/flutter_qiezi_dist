@@ -10,11 +10,11 @@ https://chilewen.github.io/flutter_qiezi_dist/install-6.0.4-2026112701/
 
 如果 GitHub Pages 域名在当前网络不可达，使用 Cloudflare CDN 备用地址：
 
-https://raw.githack.com/chilewen/flutter_qiezi_dist/77f5a9f/install-6.0.4-2026112701/index-cdn.html
+https://raw.githack.com/chilewen/flutter_qiezi_dist/01ae33f/install-6.0.4-2026112701/index-cdn.html
 
 备用地址：
 
-https://cdn.statically.io/gh/chilewen/flutter_qiezi_dist@77f5a9f/install-6.0.4-2026112701/index-cdn.html
+https://rawcdn.githack.com/chilewen/flutter_qiezi_dist/01ae33f/install-6.0.4-2026112701/index-cdn.html
 
 ## 发布新版本
 
