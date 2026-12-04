@@ -197,13 +197,26 @@
         <span class="version-value">6.0.4 · 2026112701</span>
       </div>
 
-      <a class="install" href="itms-services://?action=download-manifest&amp;url=https://chilewen.github.io/flutter_qiezi_dist/manifest.xml?v=6.0.4-2026112701">
+      <a class="install" href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fchilewen.github.io%2Fflutter_qiezi_dist%2Fmanifest-6.0.4-2026112701.xml">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         立即安装
       </a>
       <p class="hint">点击后如出现“在‘茄子生活’中打开”，请选择“打开”。</p>
+      <p class="hint" id="install-status" aria-live="polite"></p>
+      <script>
+        const installLink = document.querySelector('.install');
+        const installStatus = document.getElementById('install-status');
+        installLink.addEventListener('click', () => {
+          installStatus.textContent = '正在打开系统安装服务，请稍候…';
+          window.setTimeout(() => {
+            if (document.visibilityState === 'visible') {
+              installStatus.textContent = '如果没有反应，请确认使用 iPhone 自带 Safari，并允许打开 App Store。';
+            }
+          }, 2500);
+        });
+      </script>
 
       <div class="steps">
         <h2>安装说明</h2>
