@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>assets</key>
+			<array>
+				<dict>
+					<key>kind</key>
+					<string>software</string>
+					<key>url</key>
+					<string>https://chilewen.github.io/flutter_qiezi_dist/qiezi-6.0.4-2026112701.ipa</string>
+				</dict>
+			</array>
+			<key>metadata</key>
+			<dict>
+				<key>bundle-identifier</key>
+				<string>com.tcgroup.eetop</string>
+				<key>bundle-version</key>
+				<string>2026112701</string>
+				<key>kind</key>
+				<string>software</string>
+				<key>title</key>
+				<string>茄子生活</string>
+				<key>subtitle</key>
+				<string>Ad Hoc 内测版 6.0.4 (2026112701)</string>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

@@ -6,7 +6,7 @@
 
 使用 iPhone 自带的 Safari 打开：
 
-https://chilewen.github.io/flutter_qiezi_dist/
+https://chilewen.github.io/flutter_qiezi_dist/install-6.0.4-2026112701/
 
 ## 发布新版本
 
@@ -23,7 +23,10 @@ https://chilewen.github.io/flutter_qiezi_dist/
    ios-6.0.4-2026112701/qiezi-6.0.4-2026112701.ipa
    ```
 
-4. 将 IPA 放到仓库根目录，并更新 `manifest.xml` 中的 IPA 地址、`bundle-version` 和 `index.html` 中的版本号。
+4. 将 IPA 放到仓库根目录，并更新版本化目录中的 `manifest.xml`：
+   - `bundle-identifier` 保持为 `com.tcgroup.eetop`；
+   - `bundle-version` 必须填写 IPA 的 `CFBundleVersion`（当前为 `2026112701`，不是 `6.0.4`）；
+   - `url` 指向可匿名访问的 HTTPS IPA 地址。
 5. 提交并推送到 `main` 分支。
 
 ## 注意事项
@@ -31,4 +34,5 @@ https://chilewen.github.io/flutter_qiezi_dist/
 - 只有 UDID 已加入 Ad Hoc 描述文件的设备才能安装。
 - 新增测试设备后，需要在 Apple Developer 后台更新设备列表并重新生成描述文件。
 - 描述文件更新后必须重新签名并上传新的 IPA，不能只替换安装页。
+- 每次发布建议使用新的版本化安装目录，避免 GitHub Pages 和 Safari 命中旧 manifest 缓存。
 - 私有仓库的 Release 资源不能匿名下载，因此本仓库需要保持公开。
